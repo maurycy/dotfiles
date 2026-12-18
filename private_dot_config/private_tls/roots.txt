@@ -26,3 +26,6 @@ C=PL, O=Asseco Data Systems S.A., OU=Certum Certification Authority, CN=Certum T
 # 2026-11-02: api.osv.dev chains to GTS Root R1 (other Google hosts in use
 # chain to roots already listed).
 C=US, O=Google Trust Services LLC, CN=GTS Root R1
+# 2026-12-18: api.heroku.com, id.heroku.com and cli-auth.heroku.com chain to
+# Amazon Root CA 4 (ECDSA); needed for the Heroku CLI.
+C=US, O=Amazon, CN=Amazon Root CA 4
