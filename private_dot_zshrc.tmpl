@@ -32,9 +32,14 @@ export GPG_TTY=$TTY
 # opt out with -w internal / -S internal.
 export SSH_SK_PROVIDER=/usr/lib/ssh-keychain.dylib
 # gcloud runs on Homebrew's python3 instead of its own bundled Python
-# plus a venv under ~/.config/gcloud. Unversioned on purpose: a pin to
-# python3.14 broke every Mac without that exact formula.
-export CLOUDSDK_PYTHON=/opt/homebrew/bin/python3
+# plus a venv under ~/.config/gcloud. python3.14 is what gcloud wants: on
+# any other version `components update` offers to rebuild the venv every
+# run. Falls back to python3, since a hard pin broke Macs without 3.14.
+if [[ -x /opt/homebrew/bin/python3.14 ]]; then
+  export CLOUDSDK_PYTHON=/opt/homebrew/bin/python3.14
+else
+  export CLOUDSDK_PYTHON=/opt/homebrew/bin/python3
+fi
 {{- end }}
 
 {{- if eq .chezmoi.os "darwin" }}
