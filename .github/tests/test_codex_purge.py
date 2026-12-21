@@ -189,8 +189,8 @@ class PurgeTests(unittest.TestCase):
     def test_apply_keeps_recent_open_and_ephemeral(self):
         now = datetime.now(timezone.utc).timestamp()
         entries = [
-            thread("old", updatedAt=now - 91 * 86400),
-            thread("recent", updatedAt=now - 89 * 86400),
+            thread("old", updatedAt=now - 181 * 86400),
+            thread("recent", updatedAt=now - 179 * 86400),
             thread("loaded", status={"type": "idle"}),
             thread("active", status={"type": "active"}),
             thread("temporary", ephemeral=True),
