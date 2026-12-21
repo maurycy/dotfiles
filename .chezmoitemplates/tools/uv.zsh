@@ -19,7 +19,7 @@ if (( $+commands[uv] )); then
   # 7-day release cooldown for fresh resolutions (uvx, --with, tool, pip).
   # skipped under a uv.lock: a global exclude-newer makes uv re-resolve
   # and rewrite every existing lockfile. bypass: UV_EXCLUDE_NEWER="0 days"
-  _uv_locked_project() {
+  __uv_locked_project() {
     local d="$PWD"
     while [[ "$d" != / ]]; do
       [[ -e "$d/uv.lock" ]] && return 0
@@ -28,7 +28,7 @@ if (( $+commands[uv] )); then
     return 1
   }
   uv() {
-    if _uv_locked_project; then
+    if __uv_locked_project; then
       command uv "$@"
     else
       UV_EXCLUDE_NEWER="${UV_EXCLUDE_NEWER-7 days}" command uv "$@"
